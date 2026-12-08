@@ -1,6 +1,6 @@
 {
   "name": "@chethandvg/pitch-math",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Equal temperament, cents and octave folding, with a Lean 4 proof that every frequency folds into exactly one octave.",
   "license": "Apache-2.0",
   "author": "Chethan Dandebala Venkatarama",
@@ -11,9 +11,36 @@
     "directory": "bindings/wasm"
   },
   "keywords": ["music-theory", "pitch", "lean4", "formal-verification", "equal-temperament", "sonification"],
-  "private": true,
+  "main": "./pkg/node/pitch_math_wasm.js",
+  "types": "./pkg/node/pitch_math_wasm.d.ts",
+  "exports": {
+    ".": {
+      "node": {
+        "types": "./pkg/node/pitch_math_wasm.d.ts",
+        "default": "./pkg/node/pitch_math_wasm.js"
+      },
+      "default": {
+        "types": "./pkg/web/pitch_math_wasm.d.ts",
+        "default": "./pkg/web/pitch_math_wasm.js"
+      }
+    },
+    "./node": {
+      "types": "./pkg/node/pitch_math_wasm.d.ts",
+      "default": "./pkg/node/pitch_math_wasm.js"
+    },
+    "./web": {
+      "types": "./pkg/web/pitch_math_wasm.d.ts",
+      "default": "./pkg/web/pitch_math_wasm.js"
+    },
+    "./pkg/*": "./pkg/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["pkg/node/", "pkg/web/", "LICENSE", "NOTICE"],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "cargo build --release --target wasm32-unknown-unknown && wasm-bindgen --target nodejs --out-dir pkg/node target/wasm32-unknown-unknown/release/pitch_math_wasm.wasm && wasm-bindgen --target web --out-dir pkg/web target/wasm32-unknown-unknown/release/pitch_math_wasm.wasm",
+    "build": "cargo build --release --target wasm32-unknown-unknown && wasm-bindgen --target nodejs --out-dir pkg/node target/wasm32-unknown-unknown/release/pitch_math_wasm.wasm && wasm-bindgen --target web --out-dir pkg/web target/wasm32-unknown-unknown/release/pitch_math_wasm.wasm && node -e \"require('fs').writeFileSync('pkg/web/package.json', JSON.stringify({ type: 'module' }) + '\\n')\"",
     "test": "node --test \"tests/*.test.mjs\""
   },
   "devDependencies": {

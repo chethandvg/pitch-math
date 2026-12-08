@@ -6,6 +6,9 @@
 [![Proofs](https://github.com/chethandvg/pitch-math/actions/workflows/proofs.yml/badge.svg)](https://github.com/chethandvg/pitch-math/actions/workflows/proofs.yml)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24035856.svg)](https://doi.org/10.5281/zenodo.24035856)
+[![crates.io](https://img.shields.io/crates/v/pitch-math)](https://crates.io/crates/pitch-math)
+[![PyPI](https://img.shields.io/pypi/v/pitch-math)](https://pypi.org/project/pitch-math/)
+[![npm](https://img.shields.io/npm/v/@chethandvg/pitch-math)](https://www.npmjs.com/package/@chethandvg/pitch-math)
 
 Part of **[Frequencies of Life](https://chethandvg.github.io/frequencies-of-life/)**, open code for the rhythms of life in which every claim says how it is known: proved, verified, tested, referenced or assumed.
 
@@ -41,7 +44,7 @@ Notes are 12-tone equal temperament with A4 = MIDI 69 = 440 Hz, sharps, and C4 =
 
 ```toml
 [dependencies]
-pitch-math = { git = "https://github.com/chethandvg/pitch-math", tag = "v0.1.1" }
+pitch-math = "0.1.2"
 ```
 
 ```rust
@@ -55,10 +58,10 @@ assert_eq!(note_name(61), "C#4");
 assert_eq!(cents(440.0, 880.0)?, 1200.0);
 ```
 
-**Python** (builds the Rust core with maturin)
+**Python** (wheels for the usual Linux, macOS and Windows platforms, listed in [bindings/python](bindings/python))
 
 ```bash
-pip install "git+https://github.com/chethandvg/pitch-math@v0.1.1#subdirectory=bindings/python"
+pip install pitch-math
 ```
 
 ```python
@@ -71,10 +74,14 @@ pm.is_octave_harmonic(6)  # False
 pm.cents(440, 0)  # ValueError: to_hz must be a finite number greater than 0, got 0
 ```
 
-**JavaScript / WebAssembly** (build steps in [bindings/wasm](bindings/wasm))
+**JavaScript / WebAssembly** (the browser build is shown; in Node, `require("@chethandvg/pitch-math")` gives the same functions and needs no `init()`; more in [bindings/wasm](bindings/wasm))
+
+```bash
+npm install @chethandvg/pitch-math
+```
 
 ```js
-import init, { octave_fold, nearest_note } from "./pkg/web/pitch_math_wasm.js";
+import init, { octave_fold, nearest_note } from "@chethandvg/pitch-math/web";
 
 await init();
 octave_fold(1 / 600, 220);        // [18, 436.9066666666667]
